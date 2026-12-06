@@ -1,5 +1,7 @@
 
 {
-  "version": "1.1.0",
-  "message": "Shakti VerseX 1.1.0 update: Hindi, English and Hinglish language selection, improved daily unlock system and manual update centre."
+  "version": "1.2.0",
+  "name": "Shakti VerseX",
+  "releaseDate": "2026-12-07",
+  "updateMessage": "New Shakti VerseX update is available."
 }
