@@ -1,10 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <meta name="theme-color" content="#101827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 <title>100 Days Challenge</title>
+
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--muted:#91a0b7;--green:#22c55e;--line:#26364d}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b3150 0%,var(--bg) 55%);color:#f8fafc;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:22px 14px 40px}
@@ -25,6 +35,7 @@ footer{text-align:center;color:#718198;font-size:11px;margin:20px 0}
 @media(max-width:360px){.grid{gap:6px}.day{min-height:58px}.mark{padding:11px 12px}}
 </style>
 </head>
+
 <body>
 <main>
   <header class="hero">
@@ -54,55 +65,118 @@ footer{text-align:center;color:#718198;font-size:11px;margin:20px 0}
   <p class="note">🔒 Aane wale din locked rahenge.<br>Har calendar day par sirf us din ka checkbox unlock hoga.</p>
   <footer>Stay consistent. One day at a time. 💪</footer>
 </main>
+
 <div class="toast" id="toast"></div>
+
 <script>
-const START = new Date(2026,11,5); // 5 Dec 2026, local date
+const START = new Date(2026,11,5);
 const KEY = "hundredDaysChallenge_v1";
 const today = new Date();
 today.setHours(0,0,0,0);
-const start = new Date(START); start.setHours(0,0,0,0);
+const start = new Date(START);
+start.setHours(0,0,0,0);
 const dayIndex = Math.floor((today-start)/86400000)+1;
 const availableDay = Math.max(0,Math.min(100,dayIndex));
+
 let checked = {};
-try { checked = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { checked = {}; }
+try {
+  checked = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+} catch(e) {
+  checked = {};
+}
+
 const grid = document.getElementById("daysGrid");
 const toast = document.getElementById("toast");
-function save(){localStorage.setItem(KEY,JSON.stringify(checked));render();}
-function showToast(message){toast.textContent=message;toast.style.display="block";clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.style.display="none",2200);}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(checked));
+  render();
+}
+
+function showToast(message){
+  toast.textContent=message;
+  toast.style.display="block";
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>toast.style.display="none",2200);
+}
+
 function render(){
   grid.innerHTML="";
+
   for(let n=1;n<=100;n++){
-    const done=!!checked[n], locked=n>availableDay;
+    const done=!!checked[n];
+    const locked=n>availableDay;
     const btn=document.createElement("button");
+
     btn.className="day"+(done?" done":"")+(locked?" locked":(!done&&n===availableDay?" available":""));
     btn.disabled=locked;
     btn.innerHTML=`<b>DAY ${String(n).padStart(2,"0")}</b><span>${done?"✓ Done":locked?"🔒 Locked":"○ Pending"}</span>`;
     btn.setAttribute("aria-label",`Day ${n} ${done?"completed":locked?"locked":"pending"}`);
+
     btn.addEventListener("click",()=>{
       if(n>availableDay)return;
-      if(checked[n]){delete checked[n];showToast(`Day ${n} ka tick hata diya.`);}
-      else {checked[n]=true;showToast(`Day ${n} complete! Shabash 🔥`);}
+
+      if(checked[n]){
+        delete checked[n];
+        showToast(`Day ${n} ka tick hata diya.`);
+      } else {
+        checked[n]=true;
+        showToast(`Day ${n} complete! Shabash 🔥`);
+      }
       save();
     });
+
     grid.appendChild(btn);
   }
+
   const count=Object.keys(checked).filter(k=>Number(k)<=availableDay && checked[k]).length;
+
   document.getElementById("doneCount").textContent=count;
   document.getElementById("progressFill").style.width=count+"%";
   document.getElementById("progressText").textContent=count===100?"Challenge complete! You did it! 🏆":`${100-count} days baaki · Keep going!`;
+
   const mark=document.getElementById("markToday");
   const todayDone=availableDay>0 && !!checked[availableDay];
+
   document.getElementById("todayTitle").textContent=availableDay>0?`Aaj ka target · Day ${availableDay}`:"Challenge abhi shuru nahi hua";
+
   document.getElementById("todaySub").textContent=availableDay>0?(todayDone?"Aaj ka din complete ho gaya. Kal phir milte hain!":"Aaj ka kaam poora ho jaye to yahan click karo."):"Start date 5 December 2026 hai.";
+
   mark.disabled=availableDay<1 || todayDone || availableDay>100;
   mark.textContent=todayDone?"✓ Completed":"✓ Complete";
-  if(availableDay>100){mark.disabled=true;document.getElementById("todayTitle").textContent="100 days complete!";}
+
+  if(availableDay>100){
+    mark.disabled=true;
+    document.getElementById("todayTitle").textContent="100 days complete!";
+  }
 }
+
 document.getElementById("markToday").addEventListener("click",()=>{
   if(availableDay<1 || availableDay>100 || checked[availableDay])return;
-  checked[availableDay]=true;save();showToast(`Day ${availableDay} complete! 🔥`);
+  checked[availableDay]=true;
+  save();
+  showToast(`Day ${availableDay} complete! 🔥`);
 });
+
 render();
 </script>
+
+<!-- PWA SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js", {
+      scope: "./"
+    })
+    .then(registration => {
+      console.log("Shakti VerseX PWA Service Worker Registered:", registration.scope);
+    })
+    .catch(error => {
+      console.error("Service Worker Registration Failed:", error);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
