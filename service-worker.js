@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "shakti-versex-v2";
+const CACHE_NAME = "shakti-versex-v3";
 const CACHE_PREFIX = "shakti-versex-";
 
 const APP_SHELL = [
@@ -10,8 +10,7 @@ const APP_SHELL = [
   new URL("icon-512.png", self.registration.scope).toString()
 ];
 
-// INSTALL: Cache important app files
-self.addEventListener("install", (event) => {
+self.addEventListener("install", event => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -21,20 +20,17 @@ self.addEventListener("install", (event) => {
   );
 });
 
-// ACTIVATE: Clean only old Shakti VerseX caches
-self.addEventListener("activate", (event) => {
+self.addEventListener("activate", event => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
 
       await Promise.all(
         keys
-          .filter(
-            (key) =>
-              key.startsWith(CACHE_PREFIX) &&
-              key !== CACHE_NAME
+          .filter(key =>
+            key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME
           )
-          .map((key) => caches.delete(key))
+          .map(key => caches.delete(key))
       );
 
       await self.clients.claim();
@@ -42,60 +38,43 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// FETCH: Offline and online support
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET") return;
+  if(request.method !== "GET") return;
+  if(url.origin !== self.location.origin) return;
+  if(!url.href.startsWith(self.registration.scope)) return;
 
-  if (url.origin !== self.location.origin) return;
+  // Always get the latest version information from the network.
+  if(url.pathname.endsWith("/version.json")) return;
 
-  if (!url.href.startsWith(self.registration.scope)) return;
+  event.respondWith(
+    (async () => {
+      try {
+        const response = await fetch(request);
 
-  // Navigation: Network first, cache fallback
-  if (request.mode === "navigate") {
-    event.respondWith(
-      (async () => {
-        try {
-          const response = await fetch(request);
+        if(response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request,response.clone());
+        }
 
-          if (response.ok) {
-            const cache = await caches.open(CACHE_NAME);
-            await cache.put(request, response.clone());
-          }
+        return response;
+      } catch(error) {
+        const cached = await caches.match(request);
 
-          return response;
-        } catch (error) {
+        if(cached) return cached;
+
+        if(request.mode === "navigate") {
           return (
-            await caches.match(request)
-          ) || (
             await caches.match(
-              new URL("./", self.registration.scope).toString()
+              new URL("./",self.registration.scope).toString()
             )
           );
         }
-      })()
-    );
 
-    return;
-  }
-
-  // Other files: Cache first, network fallback
-  event.respondWith(
-    (async () => {
-      const cached = await caches.match(request);
-
-      if (cached) return cached;
-
-      const response = await fetch(request);
-
-      if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
+        throw error;
       }
-
-      return response;
     })()
   );
 });
