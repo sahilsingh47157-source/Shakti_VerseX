@@ -1,402 +1,405 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b16" id="themeColor">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251d">
+<title>Shakti VerseX | 100 Days Challenge</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>Shakti VerseX · 100 Days Challenge</title>
 
 <style>
 :root{
-  color-scheme:dark;
-  --text:#f5fff8;--muted:#d0e6d8;--glass:rgba(7,28,21,.43);
-  --glass-strong:rgba(7,28,21,.72);--line:rgba(226,255,237,.27);
-  --tile:rgba(9,35,26,.55);--track:rgba(255,255,255,.19);
-  --accent:#79ffd0;--shadow:rgba(0,0,0,.34);
+ --glass:rgba(10,35,25,.62);
+ --line:rgba(255,255,255,.22);
+ --text:#f4fff8;
+ --muted:#c5d9cc;
+ --accent:#a7f4bd;
 }
-body[data-theme="light"]{
-  color-scheme:light;--text:#f8fff9;--muted:#e2f5e8;
-  --glass:rgba(13,52,35,.34);--glass-strong:rgba(13,52,35,.68);
-  --line:rgba(255,255,255,.38);--tile:rgba(13,52,35,.43);
-  --track:rgba(255,255,255,.28);
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+ margin:0;min-height:100%;
+ overscroll-behavior:none;
+ overscroll-behavior-y:none;
 }
-*{box-sizing:border-box}
-html{min-height:100%;background:#071b16}
+html{background:#10251d}
 body{
-  margin:0;min-height:100vh;color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-  background:#071b16;position:relative;isolation:isolate;
+ min-height:100vh;
+ min-height:100dvh;
+ color:var(--text);
+ font-family:system-ui,Arial,sans-serif;
+ background:
+ linear-gradient(rgba(3,20,13,.48),rgba(3,20,13,.82)),
+ url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85")
+ center/cover fixed;
+ background-color:#10251d;
+ padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+ touch-action:pan-x pan-y;
 }
-body::before{
-  content:"";position:fixed;inset:0;z-index:-2;
-  background-image:linear-gradient(180deg,rgba(2,17,12,.34),rgba(2,17,12,.72)),
-  url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85");
-  background-size:cover;background-position:center;background-repeat:no-repeat;
+body.light{
+ --glass:rgba(245,255,248,.72);
+ --line:rgba(255,255,255,.65);
+ --text:#183528;
+ --muted:#466454;
+ --accent:#b5f4c6;
 }
-body::after{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(125deg,rgba(48,130,79,.12),transparent 48%,rgba(0,0,0,.2));
+button{font:inherit;cursor:pointer}
+.app{max-width:850px;margin:auto;padding:14px 0 35px}
+.top{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:17px
 }
-button{font:inherit}
-.topbar{
-  width:min(560px,100%);margin:auto;padding:14px 16px 4px;
-  display:flex;justify-content:flex-end;gap:10px;
+.brand{font-size:17px;font-weight:900;letter-spacing:.5px}
+.brand small{display:block;font-size:10px;color:var(--muted)}
+.actions{display:flex;gap:8px}
+.icon{
+ width:44px;height:44px;border-radius:15px;
+ color:var(--text);background:var(--glass);
+ border:1px solid var(--line);font-size:20px;
+ backdrop-filter:blur(16px);position:relative
 }
-.icon-btn{
-  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  color:white;background:var(--glass-strong);border:1px solid var(--line);
-  box-shadow:0 8px 24px var(--shadow),inset 0 1px 2px #ffffff44;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  cursor:pointer;position:relative;transition:transform .18s;
+.dot{
+ display:none;position:absolute;right:6px;top:5px;
+ width:9px;height:9px;background:#ff5050;border-radius:50%
 }
-.icon-btn:active{transform:scale(.92)}
-.icon-btn svg{width:21px;height:21px;stroke:currentColor}
-.update-dot{
-  position:absolute;width:10px;height:10px;border-radius:50%;right:2px;top:2px;
-  background:#ffcf55;border:2px solid #123326;display:none;
+.glass{
+ background:var(--glass);border:1px solid var(--line);
+ border-radius:23px;backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ box-shadow:0 15px 45px rgba(0,0,0,.25)
 }
-main{width:min(560px,100%);margin:auto;padding:0 14px 38px}
-.hero{text-align:center;padding:18px 8px 20px}
-.flame{font-size:43px;filter:drop-shadow(0 5px 14px #ff9c35)}
-.eyebrow{font-size:10px;letter-spacing:3px;font-weight:900;color:var(--muted)}
-.hero h1{font-size:clamp(34px,9vw,48px);line-height:1.04;margin:11px 0;
-  letter-spacing:1px;text-shadow:0 5px 24px #000c}
-.subtitle{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--muted)}
-.dates{display:inline-block;margin-top:14px;padding:10px 15px;border-radius:30px;
-  background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);
-  font-size:12px}
-.panel{
-  position:relative;overflow:hidden;padding:19px;margin:14px 0;border-radius:25px;
-  background:var(--glass);border:1px solid var(--line);
-  backdrop-filter:blur(25px) saturate(160%);-webkit-backdrop-filter:blur(25px) saturate(160%);
-  box-shadow:0 15px 38px var(--shadow),inset 0 1px 2px #ffffff40;
-}
-.panel:before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(125deg,#ffffff1d,transparent 42%,#ffffff0b)}
-.panel>*{position:relative}
-.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.progress-head strong{font-size:13px;letter-spacing:.8px}
-.count{font-size:29px;font-weight:950;color:var(--accent);font-variant-numeric:tabular-nums}
-.track{height:11px;border-radius:30px;background:var(--track);overflow:hidden;margin:13px 0 9px}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#1cc78b,#9bffda);
-  border-radius:30px;box-shadow:0 0 16px #36ffb477;transition:width .3s}
+.hero{padding:23px;margin-bottom:14px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.12;margin:9px 0}
+p{color:var(--muted);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}
+.stat{padding:13px 5px;text-align:center;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.09)}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:10px;color:var(--muted)}
+.progress-head{display:flex;justify-content:space-between;margin:17px 0 8px;font-size:12px}
+.progress{height:10px;background:rgba(255,255,255,.17);border-radius:20px;overflow:hidden}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#7de6a0,#d7ffd9);transition:width .25s}
+.section{padding:18px;margin-bottom:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+h2{font-size:18px;margin:0}
 .small{font-size:12px;color:var(--muted)}
-.today{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.today h2{font-size:17px;margin:0 0 5px}
-.today p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.mark{border:1px solid #ffffff70;background:linear-gradient(135deg,#9dffdc,#31d59d);
-  color:#073326;font-weight:900;padding:12px 15px;border-radius:15px;white-space:nowrap;
-  box-shadow:0 0 18px #20ff9a44;cursor:pointer}
-.mark:disabled{background:var(--glass-strong);color:var(--muted);box-shadow:none;cursor:not-allowed}
-.section-title{display:flex;justify-content:space-between;align-items:center;
-  margin:23px 3px 12px;padding:13px 15px;border:1px solid var(--line);
-  border-radius:18px;background:var(--glass);backdrop-filter:blur(18px)}
-.section-title h3{font-size:13px;margin:0;letter-spacing:.5px}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.day{min-height:72px;border:1px solid var(--line);border-radius:17px;
-  background:var(--tile);color:var(--text);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:5px;backdrop-filter:blur(18px);
-  box-shadow:0 7px 17px #0003,inset 0 1px 1px #ffffff22;cursor:pointer}
-.day b{font-size:12px}.day span{font-size:10px;color:var(--muted)}
-.day.done{background:rgba(0,145,91,.58);border-color:#7bffd0}
-.day.done span{color:#d4ffec}
-.day.locked{opacity:.58;cursor:not-allowed}
-.day.available{border-color:#8affd9;box-shadow:0 0 0 1px #3cffad55,0 0 15px #21ff9a44}
-.note{text-align:center;color:white;font-size:12px;line-height:1.8;padding:14px;
-  margin:17px 0 0;border:1px solid var(--line);border-radius:18px;
-  background:var(--glass);backdrop-filter:blur(18px)}
-footer{text-align:center;color:white;font-size:12px;margin:23px 0;text-shadow:0 2px 8px #000}
-.toast{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
-  z-index:10001;padding:12px 18px;border-radius:30px;background:#082d21ed;
-  color:#fff;border:1px solid #a5f7d4;box-shadow:0 8px 25px #0007;
-  width:max-content;max-width:90%;font-size:13px}
-.modal{
-  display:none;position:fixed;inset:0;z-index:10000;padding:20px;
-  align-items:center;justify-content:center;background:rgba(0,0,0,.62);
-  backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)
+.primary,.secondary,.danger{
+ border:0;border-radius:13px;padding:11px 14px;font-weight:800
 }
-.modal-card{width:min(370px,100%);padding:24px;border-radius:25px;text-align:center;
-  color:#f7fff9;background:rgba(8,39,27,.91);border:1px solid #d9ffea66;
-  box-shadow:0 20px 60px #0009,inset 0 1px 2px #ffffff44;
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.modal-symbol{font-size:38px;margin-bottom:8px}
-.modal-card h2{font-size:21px;margin:4px 0 8px}
-.modal-card p{font-size:13px;line-height:1.6;color:#d9eee1;margin:8px 0}
-.modal-version{font-size:11px!important;opacity:.85}
-.modal-actions{display:grid;gap:9px;margin-top:17px}
-.modal-actions button{padding:13px;border-radius:13px;border:1px solid #ffffff45;
-  font-weight:900;cursor:pointer}
-.primary{background:linear-gradient(135deg,#a4ffdc,#45dba8);color:#073326}
-.secondary{background:#ffffff17;color:white}
-.modal-close{background:transparent;color:#e8fff0;border:0!important;padding:9px!important}
-button:focus-visible{outline:3px solid #a5ffdf;outline-offset:3px}
-@media(max-width:360px){.grid{gap:6px}.day{min-height:63px;border-radius:14px}.panel{padding:15px}.mark{padding:10px;font-size:12px}}
+.primary{background:linear-gradient(135deg,#b9f8c9,#7bdd9c);color:#123322}
+.secondary{background:rgba(255,255,255,.13);color:var(--text);border:1px solid var(--line)}
+.danger{background:rgba(255,80,80,.2);color:var(--text);border:1px solid rgba(255,130,130,.4)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{
+ min-height:65px;border:1px solid var(--line);
+ background:rgba(255,255,255,.10);color:var(--text);
+ border-radius:14px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:4px
+}
+.day b{font-size:14px}
+.day span{font-size:10px;color:var(--muted)}
+.day.done{background:rgba(80,210,125,.32);border-color:#a5f4bd}
+.day.today{outline:2px solid var(--accent)}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+.modalback{
+ display:none;position:fixed;inset:0;z-index:10;
+ background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:18px
+}
+.modalback.show{display:flex}
+.modal{
+ width:min(430px,100%);padding:23px;border-radius:23px;
+ background:#10291e;color:#fff;border:1px solid #ffffff40
+}
+.modal p{color:#d0e5d6}
+.modalactions{display:flex;gap:9px;margin-top:18px}
+.modalactions button{flex:1}
+.status{font-size:12px;color:#aaf0bd;margin-top:10px;min-height:18px}
+@media(min-width:650px){.days{grid-template-columns:repeat(10,1fr)}}
 </style>
 </head>
-<body data-theme="dark">
-<div class="topbar">
-  <button class="icon-btn" id="themeToggle" title="Change theme" aria-label="Change theme">☀️</button>
-  <button class="icon-btn" id="updateIcon" title="Updates" aria-label="Open update centre">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M18.4 15A7 7 0 0 1 6 18l-2-6"/>
-    </svg>
-    <span class="update-dot" id="updateDot"></span>
-  </button>
-</div>
 
-<div class="modal" id="updateModal" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
-  <div class="modal-card">
-    <div class="modal-symbol">🌿</div>
-    <h2 id="updateTitle">Shakti VerseX Update Centre</h2>
-    <p id="updateMessage">Checking for updates...</p>
-    <p class="modal-version" id="updateVersion"></p>
-    <div class="modal-actions">
-      <button class="primary" id="updateNow" hidden>UPDATE NOW</button>
-      <button class="secondary" id="updateLater" hidden>LATER</button>
-      <button class="modal-close" id="updateClose">CLOSE</button>
-    </div>
-  </div>
-</div>
+<body>
+<main class="app">
 
-<main>
-<header class="hero">
-  <div class="flame">🔥</div>
-  <div class="eyebrow">YOUR PERSONAL TRACKER</div>
-  <h1>100 DAYS<br>CHALLENGE</h1>
-  <div class="subtitle">NO DISTRACTION. ONLY FOCUS.</div>
-  <div class="dates">5 December 2026 – 14 March 2027</div>
+<header class="top">
+ <div class="brand">🌲 SHAKTI VERSEX
+  <small>100 DAYS CHALLENGE</small>
+ </div>
+ <div class="actions">
+  <button class="icon" id="themeBtn" type="button">☀️</button>
+  <button class="icon" id="updateBtn" type="button">⟳<i class="dot" id="updateDot"></i></button>
+ </div>
 </header>
 
-<section class="panel">
-  <div class="progress-head"><strong>👑 YOUR PROGRESS</strong>
-    <div class="count"><span id="doneCount">0</span><span style="color:var(--muted);font-size:15px"> / 100</span></div>
+<section class="glass hero">
+ <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+ <h1>Become Stronger.<br>Every Single Day.</h1>
+ <p>Roz ek kadam. 100 din ka discipline aur transformation.</p>
+
+ <div class="stats">
+  <div class="stat"><strong id="completed">0</strong><span>COMPLETED</span></div>
+  <div class="stat"><strong id="remaining">100</strong><span>REMAINING</span></div>
+  <div class="stat"><strong id="percentage">0%</strong><span>PROGRESS</span></div>
+ </div>
+
+ <div class="progress-head">
+  <span>Challenge Progress</span>
+  <b id="progressText">0 / 100</b>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+</section>
+
+<section class="glass section">
+ <div class="head">
+  <div>
+   <h2>Aaj ka Challenge</h2>
+   <div class="small" id="todayLabel">Day 1</div>
   </div>
-  <div class="track"><div class="fill" id="progressFill"></div></div>
-  <div class="small" id="progressText">100 days ka safar aaj se shuru!</div>
+  <button class="primary" id="todayBtn" type="button">Complete ✓</button>
+ </div>
+ <p id="todayMessage">Aaj ka target poora karo!</p>
 </section>
 
-<section class="panel today">
-  <div><h2 id="todayTitle">Aaj ka target</h2><p id="todaySub">Aaj ka din complete mark karo.</p></div>
-  <button class="mark" id="markToday">✓ Complete</button>
+<section class="glass section">
+ <div class="head">
+  <div>
+   <h2>100 Days Tracker</h2>
+   <div class="small">Day par tap karke complete ya undo karo</div>
+  </div>
+  <button class="danger" id="resetBtn" type="button">Reset</button>
+ </div>
+ <div class="days" id="daysGrid"></div>
 </section>
 
-<div class="section-title"><h3>📅 DAILY CHECKLIST</h3><span class="small">01 — 100</span></div>
-<section class="grid" id="daysGrid" aria-label="100 day checklist"></section>
-<p class="note">🔒 Aane wale din locked rahenge.<br>Har calendar day par us din ka target unlock hoga.</p>
-<footer>Stay consistent. One day at a time. 💪</footer>
+<div class="footer">SHAKTI VERSEX · STAY CONSISTENT 🌿</div>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modalback" id="updateModal">
+ <div class="modal">
+  <div class="eyebrow">UPDATE CENTRE</div>
+  <h2 id="updateTitle">Shakti VerseX</h2>
+  <p id="updateMessage">Update status check ho raha hai.</p>
+  <div class="status" id="updateStatus"></div>
+  <div class="modalactions">
+   <button class="primary" id="installBtn" type="button">UPDATE NOW</button>
+   <button class="secondary" id="laterBtn" type="button">LATER</button>
+  </div>
+ </div>
+</div>
 
 <script>
 "use strict";
 
-/* App version: bump this for every published app release. */
-const APP_VERSION = "1.0.1";
+const APP_VERSION="1.0.3";
+const START=new Date(2026,11,5);
+const KEY="hundredDaysChallenge_v1";
+const THEME_KEY="shaktiVerseX_theme";
 
-/* Theme */
-const THEME_KEY = "shaktiVerseX_theme";
-const themeToggle = document.getElementById("themeToggle");
-function applyTheme(theme){
-  document.body.dataset.theme = theme;
-  themeToggle.textContent = theme === "light" ? "🌙" : "☀️";
-  themeToggle.title = theme === "light" ? "Night mode" : "Day mode";
-  document.getElementById("themeColor").content = theme === "light" ? "#123c2b" : "#071b16";
-}
-let savedTheme = "dark";
-try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch(e){}
-applyTheme(savedTheme);
-themeToggle.addEventListener("click",()=>{
-  const next = document.body.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(next);
-  try { localStorage.setItem(THEME_KEY,next); } catch(e){}
-});
+const $=id=>document.getElementById(id);
+let done=new Set();
+let swRegistration=null;
+let hasUpdate=false;
 
-/* 100-day tracker: KEEP this key and start date to preserve existing progress. */
-const START = new Date(2026,11,5);
-const KEY = "hundredDaysChallenge_v1";
-let checked = {};
-try { checked = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e){ checked = {}; }
-const today = new Date(); today.setHours(0,0,0,0);
-const startDate = new Date(START); startDate.setHours(0,0,0,0);
-const dayIndex = Math.floor((today-startDate)/86400000)+1;
-const availableDay = Math.max(0,Math.min(100,dayIndex));
-const grid = document.getElementById("daysGrid");
-const toast = document.getElementById("toast");
-function showToast(message){
-  toast.textContent = message; toast.style.display = "block";
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(()=>toast.style.display="none",2300);
-}
-function saveProgress(){
-  try { localStorage.setItem(KEY,JSON.stringify(checked)); } catch(e){}
-  render();
-}
-function render(){
-  grid.innerHTML = "";
-  for(let n=1;n<=100;n++){
-    const done = !!checked[n], locked = n>availableDay;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "day"+(done?" done":"")+(locked?" locked":(!done&&n===availableDay?" available":""));
-    button.disabled = locked;
-    button.innerHTML = `<b>DAY ${String(n).padStart(2,"0")}</b><span>${done?"✓ Done":locked?"🔒 Locked":"○ Pending"}</span>`;
-    button.setAttribute("aria-label",`Day ${n} ${done?"completed":locked?"locked":"pending"}`);
-    button.addEventListener("click",()=>{
-      if(locked)return;
-      if(checked[n]){delete checked[n];showToast(`Day ${n} ka tick hata diya.`);}
-      else{checked[n]=true;showToast(`Day ${n} complete! Shabash 🔥`);}
-      saveProgress();
-    });
-    grid.appendChild(button);
+function loadData(){
+ try{
+  const raw=localStorage.getItem(KEY);
+  if(!raw)return;
+  const data=JSON.parse(raw);
+  let list=[];
+  if(Array.isArray(data))list=data;
+  else if(data&&typeof data==="object"){
+   if(Array.isArray(data.completed))list=data.completed;
+   else if(Array.isArray(data.days))list=data.days;
+   else if(Array.isArray(data.done))list=data.done;
+   else if(Array.isArray(data.completedDays))list=data.completedDays;
   }
-  const count = Object.keys(checked).filter(k=>Number(k)>=1&&Number(k)<=100&&checked[k]).length;
-  document.getElementById("doneCount").textContent = count;
-  document.getElementById("progressFill").style.width = count+"%";
-  document.getElementById("progressText").textContent = count===100 ? "Challenge complete! You did it! 🏆" : `${100-count} days baaki · Keep going!`;
-  const mark = document.getElementById("markToday");
-  const todayDone = availableDay>0 && availableDay<=100 && !!checked[availableDay];
-  document.getElementById("todayTitle").textContent = availableDay>100 ? "100 days complete!" : availableDay>0 ? `Aaj ka target · Day ${availableDay}` : "Challenge abhi shuru nahi hua";
-  document.getElementById("todaySub").textContent = availableDay>0&&availableDay<=100 ? (todayDone?"Aaj ka din complete ho gaya. Kal phir milte hain!":"Aaj ka kaam poora ho jaye to yahan click karo.") : "Start date 5 December 2026 hai.";
-  mark.disabled = availableDay<1 || availableDay>100 || todayDone;
-  mark.textContent = todayDone ? "✓ Completed" : "✓ Complete";
-}
-document.getElementById("markToday").addEventListener("click",()=>{
-  if(availableDay<1||availableDay>100||checked[availableDay])return;
-  checked[availableDay]=true;saveProgress();showToast(`Day ${availableDay} complete! 🔥`);
-});
-render();
-
-/* Update centre: LATER dismisses the automatic prompt only.
-   The permanent update icon always checks and can reopen the offer. */
-const LATER_KEY = "shaktiVerseX_laterVersion";
-const modal = document.getElementById("updateModal");
-const updateTitle = document.getElementById("updateTitle");
-const updateMessage = document.getElementById("updateMessage");
-const updateVersion = document.getElementById("updateVersion");
-const updateNow = document.getElementById("updateNow");
-const updateLater = document.getElementById("updateLater");
-const updateClose = document.getElementById("updateClose");
-const updateDot = document.getElementById("updateDot");
-const updateIcon = document.getElementById("updateIcon");
-let registration = null;
-let availableUpdate = null;
-let updateBusy = false;
-let reloadOnControllerChange = false;
-let autoPromptShown = false;
-
-function compareVersions(a,b){
-  const aa=String(a).split(".").map(v=>parseInt(v,10)||0);
-  const bb=String(b).split(".").map(v=>parseInt(v,10)||0);
-  for(let i=0;i<Math.max(aa.length,bb.length);i++){
-    const d=(aa[i]||0)-(bb[i]||0); if(d!==0)return d>0?1:-1;
-  }
-  return 0;
-}
-function openModal(){modal.style.display="flex";}
-function closeModal(){modal.style.display="none";}
-function setUpdateUI(state,data){
-  availableUpdate = state === "available" ? data : null;
-  updateNow.hidden = state !== "available";
-  updateLater.hidden = state !== "available";
-  updateDot.style.display = state === "available" ? "block" : "none";
-}
-async function getRemoteVersion(){
-  const response = await fetch("./version.json?check="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw new Error("version.json not reachable");
-  const data=await response.json();
-  if(!data.version)throw new Error("version missing");
-  return data;
-}
-async function checkForUpdate(showDetails=false,allowAutoPrompt=false){
-  if(!navigator.onLine){
-    if(showDetails){openModal();updateTitle.textContent="You're Offline";updateMessage.textContent="Internet connect karke dobara check karein.";updateVersion.textContent="Aapka saved app offline kaam karta rahega.";}
-    return;
-  }
-  try{
-    const data=await getRemoteVersion();
-    // A waiting/installing worker is also an update, even if the new HTML
-    // has already arrived before the worker has been activated.
-    const workerPending = !!(navigator.serviceWorker && navigator.serviceWorker.controller && registration && (registration.waiting || registration.installing));
-    const isNew = compareVersions(data.version,APP_VERSION)>0 || workerPending;
-    if(isNew){
-      setUpdateUI("available",data);
-      if(showDetails){
-        openModal();updateTitle.textContent="🎉 Update Ready!";
-        updateMessage.textContent=workerPending
-          ? "Naya app version download ho chuka hai. UPDATE NOW dabakar install/activate karein."
-          : (data.message||"Shakti VerseX ka naya update ready hai.");
-        updateVersion.textContent=`Available version: ${data.version} · Current app: ${APP_VERSION}`;
-      }else if(allowAutoPrompt&&!autoPromptShown){
-        let laterVersion="";
-        try{laterVersion=localStorage.getItem(LATER_KEY)||"";}catch(e){}
-        if(laterVersion!==String(data.version)){
-          autoPromptShown=true;openModal();
-          updateTitle.textContent="🎉 Update Ready!";
-          updateMessage.textContent=workerPending
-            ? "Naya app update tayyar hai. UPDATE NOW dabakar install karein."
-            : (data.message||"Shakti VerseX ka naya update ready hai.");
-          updateVersion.textContent=`Available version: ${data.version} · Current app: ${APP_VERSION}`;
-        }
-      }
-    }else{
-      setUpdateUI("current",null);
-      if(showDetails){
-        openModal();updateTitle.textContent="✅ App is Up to Date";
-        updateMessage.textContent="Aap latest Shakti VerseX version use kar rahe hain.";
-        updateVersion.textContent="Installed version: "+APP_VERSION;
-      }
-    }
-  }catch(error){
-    if(showDetails){
-      openModal();updateTitle.textContent="Update check nahi ho paya";
-      updateMessage.textContent="Internet check karein aur phir dobara try karein.";
-      updateVersion.textContent="Aapka current app aur saved progress safe hai.";
-    }
-  }
-}
-updateIcon.addEventListener("click",()=>checkForUpdate(true,false));
-updateClose.addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
-updateLater.addEventListener("click",()=>{
-  if(availableUpdate){
-    try{localStorage.setItem(LATER_KEY,String(availableUpdate.version));}catch(e){}
-  }
-  closeModal();
-  showToast("Theek hai! Update icon se baad mein update kar sakte ho.");
-});
-
-/* Wait for an actual waiting/installing worker; never reload just because version.json changed. */
-function waitForWorker(reg,timeoutMs=30000){
-  return new Promise((resolve,reject)=>{
-    if(reg.waiting)return resolve(reg.waiting);
-    let settled=false, timer;
-    const finish=(worker,error)=>{
-      if(settled)return;settled=true;clearTimeout(timer);
-      if(reg.installing)reg.installing.removeEventListener("statechange",onState);
-      resolveOrReject(worker,error);
-    };
-    const resolveOrReject=(worker,error)=>error?reject(error):resolve(worker);
-    const onState=()=>{
-      const worker=reg.installing;
-      if(worker&&worker.state==="installed"&&reg.waiting)finish(reg.waiting);
-      else if(worker&&worker.state==="redundant")finish(null,new Error("Update worker install failed"));
-    };
-    reg.addEventListener("updatefound",()=>{
-      const worker=reg.installing;
-      if(worker)worker.addEventListener("statechange",onState);
-    });
-    if(reg.installing)reg.installing.addEventListener("statechange",onState);
-    timer=setTimeout(()=>finish(null,new Error("New app files abhi server par ready nahi hue. Thodi der baad retry karein.")),timeoutMs);
-    if(reg.waiting)finish(reg.waiting);
+  list.forEach(v=>{
+   const n=Number(v);
+   if(Number.isInteger(n)&&n>=1&&n<=100)done.add(n);
   });
+ }catch(e){console.warn("Progress read error",e)}
 }
-updateNow.addEventListener("click",async()=>{
-  if(updateBusy)return;
-  updateBusy=true;updateNow.disabled=true;updateLater.disabled=true;
-  updateTitle.textContent="Installing update…";
-  updateMessage.textContent="Naye app files download aur verify ho rahe hain. Ap
+
+function saveData(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify({
+   completed:[...done].sort((a,b)=>a-b)
+  }));
+ }catch(e){alert("Progress save nahi ho pa raha.")}
+}
+
+function todayNumber(){
+ const now=new Date();now.setHours(0,0,0,0);
+ const start=new Date(START);start.setHours(0,0,0,0);
+ return Math.max(1,Math.min(100,Math.floor((now-start)/86400000)+1));
+}
+
+function render(){
+ const count=done.size;
+ $("completed").textContent=count;
+ $("remaining").textContent=100-count;
+ $("percentage").textContent=count+"%";
+ $("progressText").textContent=count+" / 100";
+ $("progressBar").style.width=count+"%";
+
+ const today=todayNumber();
+ $("todayLabel").textContent="Day "+today;
+ $("todayBtn").textContent=done.has(today)?"UNDO ✓":"COMPLETE ✓";
+ $("todayMessage").textContent=done.has(today)
+  ?"Shabash! Aaj ka challenge complete hai."
+  :"Aaj ka target poora karke Complete dabayein.";
+
+ const grid=$("daysGrid");
+ grid.replaceChildren();
+
+ for(let n=1;n<=100;n++){
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="day"+(done.has(n)?" done":"")+(n===today?" today":"");
+  const b=document.createElement("b");
+  b.textContent="Day "+n;
+  const s=document.createElement("span");
+  s.textContent=done.has(n)?"✓ Completed":n===today?"TODAY":"Tap to mark";
+  btn.append(b,s);
+  btn.addEventListener("click",()=>toggleDay(n));
+  grid.appendChild(btn);
+ }
+}
+
+function toggleDay(n){
+ if(done.has(n))done.delete(n);
+ else done.add(n);
+ saveData();render();
+}
+
+$("todayBtn").addEventListener("click",()=>toggleDay(todayNumber()));
+
+$("resetBtn").addEventListener("click",()=>{
+ if(confirm("Kya aap apna 100 days progress reset karna chahte hain?")){
+  done.clear();saveData();render();
+ }
+});
+
+function setTheme(){
+ const light=localStorage.getItem(THEME_KEY)==="light";
+ document.body.classList.toggle("light",light);
+ $("themeBtn").textContent=light?"🌙":"☀️";
+}
+$("themeBtn").addEventListener("click",()=>{
+ const next=document.body.classList.contains("light")?"dark":"light";
+ localStorage.setItem(THEME_KEY,next);
+ setTheme();
+});
+
+function openUpdate(){ $("updateModal").classList.add("show"); }
+function closeUpdate(){ $("updateModal").classList.remove("show"); }
+
+$("updateBtn").addEventListener("click",async()=>{
+ openUpdate();
+ await checkUpdate(true);
+});
+$("laterBtn").addEventListener("click",closeUpdate);
+$("updateModal").addEventListener("click",e=>{
+ if(e.target===$("updateModal"))closeUpdate();
+});
+
+function updateStatus(available,message,status){
+ hasUpdate=available;
+ $("updateDot").style.display=available?"block":"none";
+ $("updateMessage").textContent=message;
+ $("updateStatus").textContent=status||"";
+ $("installBtn").style.display=available?"block":"none";
+}
+
+async function checkUpdate(manual=false){
+ $("updateStatus").textContent="Checking…";
+ try{
+  if("serviceWorker" in navigator){
+   swRegistration=swRegistration||await navigator.serviceWorker.getRegistration("./");
+   if(swRegistration){
+    await swRegistration.update().catch(()=>{});
+    if(swRegistration.waiting){
+     updateStatus(true,"Naya update install hone ke liye ready hai.","Update ready.");
+     if(manual)openUpdate();
+     return;
+    }
+   }
+  }
+
+  const response=await fetch("./version.json?time="+Date.now(),{cache:"no-store"});
+  if(response.ok){
+   const info=await response.json();
+   if(info.version&&info.version!==APP_VERSION){
+    updateStatus(true,info.message||"Naya update available hai.","Version "+info.version);
+    if(manual)openUpdate();
+    return;
+   }
+  }
+  updateStatus(false,"Aapka app latest version par hai.","Current version: "+APP_VERSION);
+  if(manual)openUpdate();
+ }catch(e){
+  updateStatus(false,"Internet connection nahi hai. Update check nahi ho paya.","");
+  if(manual)openUpdate();
+ }
+}
+
+$("installBtn").addEventListener("click",async()=>{
+ const btn=$("installBtn");
+ btn.disabled=true;
+ $("updateStatus").textContent="Update install ho raha hai…";
+ try{
+  if(!swRegistration)swRegistration=await navigator.serviceWorker.getRegistration("./");
+  if(swRegistration){
+   if(!swRegistration.waiting)await swRegistration.update();
+   const worker=swRegistration.waiting;
+   if(worker){
+    const changed=new Promise(resolve=>{
+     navigator.serviceWorker.addEventListener("controllerchange",resolve,{once:true});
+    });
+    worker.postMessage({type:"SKIP_WAITING"});
+    await Promise.race([changed,new Promise(resolve=>setTimeout(resolve,12000))]);
+    location.reload();
+    return;
+   }
+  }
+  $("updateStatus").textContent="Update worker ready nahi hai. Dobara try karein.";
+ }catch(e){
+  $("updateStatus").textContent="Update nahi ho paya. Internet check karein.";
+ }
+ btn.disabled=false;
+});
+
+async function registerServiceWorker(){
+ if(!("serviceWorker" in navigator))return;
+ try{
+  swRegistration=await navigator.serviceWorker.register("./service-worker.js");
+  swRegistration.addEventListener("updatefound",()=>{
+   const worker=swRegistration.installing;
+   if(worker)worker.addEventListener("statechange",()=>{
+    if(worker.state==="installed"&&navigator.serviceWorker.controller){
+     updateStatus(true,"Naya update ready hai.","Update ready.");
+     openUpdate();
+    }
+   });
+  });
+  if(swRegistration.waiting&&navigator.serviceWorker.controller){
+   updateStatus(true,"Naya update ready hai.","Update ready.");
+  }
+ }catch(e){console.warn("SW error",e)}
+}
+
+loadData();
+setTheme();
+render();
+registerServiceWorker().then(()=>checkUpdate(false));
+
+window.addEventListener("online",()=>checkUpdate(false));
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden)checkUpdate(false);
+});
+setInterval(()=>{
+ if(navigator.onLine)checkUpdate(false);
+},300000);
+</script>
+</body>
+</html>
