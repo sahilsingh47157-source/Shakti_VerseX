@@ -1,7 +1,7 @@
 
-const CACHE_NAME = "shakti-versex-v12";
+const CACHE_NAME = "shakti-versex-v13";
 
-const APP_FILES = [
+const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
@@ -11,11 +11,9 @@ const APP_FILES = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_FILES);
-    // Do not call skipWaiting here. The user chooses Update Now.
-  })());
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
+  );
 });
 
 self.addEventListener("message", event => {
@@ -28,8 +26,9 @@ self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(
-      keys.filter(key => key.startsWith("shakti-versex-") && key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+      keys
+        .filter(key => key.startsWith("shakti-versex-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
     );
     await self.clients.claim();
   })());
@@ -39,7 +38,9 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.method !== "GET" || url.origin !== self.location.origin) {
+    return;
+  }
 
   if (url.pathname.endsWith("/version.json")) {
     event.respondWith(fetch(request, { cache: "no-store" }));
@@ -49,10 +50,7 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
-        const cache = await caches.open(CACHE_NAME);
-        cache.put("./index.html", response.clone());
-        return response;
+        return await fetch(request);
       } catch (error) {
         return (await caches.match("./index.html")) ||
                (await caches.match("./"));
