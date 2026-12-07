@@ -5,405 +5,454 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10251d">
-<meta name="description" content="Shakti VerseX - Your 100 Days Challenge">
+<meta name="description" content="Shakti VerseX - 100 Days Challenge">
 <title>Shakti VerseX | 100 Days Challenge</title>
 <link rel="manifest" href="./manifest.json">
+
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#071710;
-  --glass:rgba(12,35,26,.66);
-  --glass2:rgba(255,255,255,.09);
-  --border:rgba(255,255,255,.17);
-  --text:#f2fff7;
-  --muted:#b9d0c2;
-  --accent:#8df0b2;
-  --accentText:#092316;
-  --danger:#ff9c9c;
-  --shadow:0 12px 35px rgba(0,0,0,.28);
+  --text:#f2fff6;--muted:#c2d6c8;--panel:rgba(9,31,21,.78);
+  --panel2:rgba(255,255,255,.09);--line:rgba(255,255,255,.19);
+  --accent:#9af2b6;--accentText:#10251d;--danger:#ffaaaa;
 }
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--bg);overscroll-behavior-y:contain}
+html{min-height:100%;background:#071b12;overscroll-behavior-y:contain}
 body{
   margin:0;min-height:100vh;color:var(--text);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   background:
-    linear-gradient(145deg,rgba(2,16,10,.60),rgba(3,22,14,.76)),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85")
-    center/cover fixed no-repeat;
-  background-color:#10251d;
-  padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+    radial-gradient(ellipse at 15% 10%,#315d3b 0,transparent 42%),
+    radial-gradient(ellipse at 90% 75%,#214a35 0,transparent 45%),
+    linear-gradient(145deg,#06170f,#102d1d 55%,#07170f);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top) 13px env(safe-area-inset-bottom);
 }
 body.light{
-  color:#12291d;
-  --glass:rgba(245,255,248,.72);
-  --glass2:rgba(255,255,255,.48);
-  --border:rgba(255,255,255,.65);
-  --text:#12291d;
-  --muted:#425e4c;
-  --accent:#176b3a;
-  --accentText:#fff;
-  --shadow:0 12px 35px rgba(0,0,0,.13);
+  --text:#153321;--muted:#45634f;--panel:rgba(246,255,247,.82);
+  --panel2:rgba(255,255,255,.52);--line:rgba(255,255,255,.75);
+  --accent:#176b3a;--accentText:#fff;--danger:#a12b2b;
   background:
-    linear-gradient(145deg,rgba(225,246,230,.55),rgba(210,235,218,.68)),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85")
-    center/cover fixed no-repeat;
-  background-color:#dcefe0;
+    radial-gradient(ellipse at 15% 10%,#d6efd9 0,transparent 42%),
+    radial-gradient(ellipse at 90% 75%,#b5d8be 0,transparent 45%),
+    linear-gradient(145deg,#eaf8ec,#c9e5d0);
+  background-attachment:fixed;
 }
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.app{max-width:760px;margin:0 auto;padding:12px 0 35px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand{font-weight:900;font-size:19px;letter-spacing:.4px}
-.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.5px}
-.actions{display:flex;gap:8px}
-.iconbtn{
-  border:1px solid var(--border);background:var(--glass);
-  color:var(--text);border-radius:13px;width:43px;height:43px;
-  font-size:19px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+.app{width:min(100%,760px);margin:auto;padding:12px 0 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.logo{font-size:18px;font-weight:950;letter-spacing:1px}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.actions{display:flex;gap:7px}
+.icon{
+  width:42px;height:42px;border:1px solid var(--line);border-radius:13px;
+  background:var(--panel);color:var(--text);font-size:19px;
+  backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)
 }
-.glass{
-  background:var(--glass);border:1px solid var(--border);
-  border-radius:22px;padding:18px;margin-bottom:14px;
-  box-shadow:var(--shadow);backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:21px;
+  padding:18px;margin-bottom:13px;box-shadow:0 12px 32px #0002;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
 }
-.hero{text-align:center;padding:25px 18px}
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:800}
-h1{font-size:clamp(27px,7vw,39px);line-height:1.1;margin:9px 0}
-.subtitle{color:var(--muted);font-size:13px}
-.today-number{font-size:62px;font-weight:950;line-height:1.1;margin:13px 0 4px}
-.today-label{color:var(--accent);font-weight:800;letter-spacing:2px}
-.date-line{font-size:13px;color:var(--muted);margin-top:12px}
-.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
-.timebox{background:var(--glass2);border:1px solid var(--border);border-radius:13px;padding:10px 3px}
+.hero{text-align:center;padding:22px 15px}
+.kicker{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:900}
+h1{font-size:clamp(27px,7vw,38px);margin:9px 0 4px}
+.muted{color:var(--muted)}
+.clock{font-size:clamp(25px,7vw,35px);font-weight:900;font-variant-numeric:tabular-nums;margin-top:15px}
+.date{font-size:14px;margin-top:4px;color:var(--muted)}
+.daynum{font-size:65px;font-weight:950;line-height:1.1;margin-top:15px}
+.daylabel{color:var(--accent);font-weight:900;letter-spacing:2px}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:17px}
+.timebox{border:1px solid var(--line);border-radius:13px;background:var(--panel2);padding:9px 2px}
 .timebox b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.timebox span{font-size:10px;color:var(--muted);text-transform:uppercase}
-.section-title{font-size:16px;font-weight:850;margin:0 0 12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:var(--glass2);border:1px solid var(--border);border-radius:15px;padding:13px 7px;text-align:center}
+.timebox span{font-size:10px;color:var(--muted)}
+h2{font-size:16px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{padding:12px 4px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);text-align:center}
 .stat b{display:block;font-size:25px}
 .stat span{font-size:11px;color:var(--muted)}
-.progress-track{height:10px;background:var(--glass2);border-radius:99px;overflow:hidden;margin:14px 0 7px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#5fcb89,#c2ffd2);border-radius:99px;transition:width .3s}
-.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.day-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bar{height:10px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:14px 0 7px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#55c77f,#c3ffd2);transition:width .25s}
+.bartext{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .day{
-  min-height:57px;border:1px solid var(--border);border-radius:13px;
-  background:var(--glass2);color:var(--text);padding:7px 2px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:57px;border:1px solid var(--line);border-radius:12px;
+  background:var(--panel2);color:var(--text);display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 1px
 }
 .day b{font-size:14px}.day small{font-size:9px;color:var(--muted)}
-.day.done{background:rgba(57,173,105,.38);border-color:rgba(141,240,178,.7)}
+.day.done{background:rgba(47,170,94,.38);border-color:#8df0b2}
 .day.today{outline:2px solid var(--accent);outline-offset:1px}
-.day.locked{opacity:.42;cursor:not-allowed}
-.day:disabled{cursor:not-allowed}
-.row{display:flex;gap:9px;flex-wrap:wrap}
+.day.locked{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{
-  border:1px solid var(--border);border-radius:13px;padding:12px 15px;
-  background:var(--glass2);color:var(--text);font-weight:750;flex:1;
+  flex:1;min-width:120px;border:1px solid var(--line);border-radius:13px;
+  padding:12px 10px;background:var(--panel2);color:var(--text);font-weight:800
 }
 .btn.primary{background:var(--accent);color:var(--accentText);border-color:transparent}
 .btn.danger{color:var(--danger)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.info{font-size:12px;color:var(--muted);line-height:1.55}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+.note{font-size:12px;line-height:1.5;color:var(--muted)}
 .modal{
-  position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);
-  display:none;align-items:center;justify-content:center;padding:18px;
+  display:none;position:fixed;inset:0;z-index:10;padding:18px;
+  background:#000a;align-items:center;justify-content:center
 }
 .modal.show{display:flex}
-.modal-card{
-  width:min(100%,430px);max-height:85vh;overflow:auto;
-  background:#10291d;color:#f3fff6;border:1px solid rgba(255,255,255,.2);
-  border-radius:22px;padding:21px;box-shadow:0 20px 60px #0008;
+.dialog{
+  width:min(100%,420px);max-height:85vh;overflow:auto;padding:20px;
+  border:1px solid #ffffff40;border-radius:20px;background:#10291d;color:#f4fff7
 }
-.modal-card h2{margin:0 0 8px}
-.modal-card p{color:#c5d9cb;font-size:13px;line-height:1.5}
+.dialog h2{font-size:20px}.dialog p{font-size:13px;color:#d0e2d5;line-height:1.5}
 .choice{
-  display:block;width:100%;text-align:left;margin:9px 0;padding:14px;
-  border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;
-  color:#fff;font-weight:750;
+  display:block;width:100%;text-align:left;padding:13px;margin:8px 0;
+  border:1px solid #ffffff40;border-radius:12px;background:#ffffff12;
+  color:#fff;font-weight:800
 }
-.modal-card .btn{color:#fff}
-.modal-card .btn.primary{color:#092316}
+.dialog .btn{color:#fff}.dialog .btn.primary{color:#10251d}
 .toast{
-  position:fixed;z-index:40;bottom:calc(18px + env(safe-area-inset-bottom));
-  left:50%;transform:translateX(-50%);background:#10291d;color:#fff;
-  border:1px solid #ffffff35;border-radius:13px;padding:12px 17px;
-  box-shadow:var(--shadow);font-size:13px;display:none;max-width:90%;
-  text-align:center;
+  display:none;position:fixed;z-index:20;bottom:20px;left:50%;
+  transform:translateX(-50%);max-width:90%;padding:12px 17px;
+  border:1px solid #ffffff40;border-radius:12px;background:#10291d;color:white;
+  text-align:center;font-size:13px
 }
 .toast.show{display:block}
-@media(min-width:600px){.day-grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:12px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(10,1fr)}}
 </style>
 </head>
+
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand">⚡ SHAKTI VERSEX<small>100 DAYS CHALLENGE</small></div>
-    <div class="actions">
-      <button class="iconbtn" id="langBtn" aria-label="Language">🌐</button>
-      <button class="iconbtn" id="themeBtn" aria-label="Theme">☀️</button>
-      <button class="iconbtn" id="updateBtn" aria-label="Updates">⟳</button>
-    </div>
-  </header>
+<header>
+  <div class="logo">⚡ SHAKTI VERSEX<small>100 DAYS CHALLENGE</small></div>
+  <div class="actions">
+    <button class="icon" id="languageButton" aria-label="Language">🌐</button>
+    <button class="icon" id="themeButton" aria-label="Theme">☀️</button>
+    <button class="icon" id="updateButton" aria-label="Update">⟳</button>
+  </div>
+</header>
 
-  <section class="glass hero">
-    <div class="eyebrow" data-i18n="yourJourney">YOUR JOURNEY STARTS HERE</div>
-    <h1>100 Days Challenge</h1>
-    <div class="subtitle" data-i18n="oneDay">One day at a time. Stay consistent.</div>
-    <div class="today-number" id="dayNumber">0</div>
-    <div class="today-label" id="dayLabel">DAY 0 / 100</div>
-    <div class="date-line" id="todayDate">--</div>
-    <div class="countdown" aria-label="Countdown to next day">
-      <div class="timebox"><b id="cdDays">00</b><span data-i18n="days">Days</span></div>
-      <div class="timebox"><b id="cdHours">00</b><span data-i18n="hours">Hours</span></div>
-      <div class="timebox"><b id="cdMins">00</b><span data-i18n="minutes">Minutes</span></div>
-      <div class="timebox"><b id="cdSecs">00</b><span data-i18n="seconds">Seconds</span></div>
-    </div>
-    <p class="info" id="countdownText"></p>
-  </section>
+<section class="card hero">
+  <div class="kicker" data-t="journey">YOUR JOURNEY STARTS HERE</div>
+  <h1>100 Days Challenge</h1>
+  <div class="muted" data-t="tagline">One day at a time. Stay consistent.</div>
+  <div class="clock" id="liveClock">Loading clock...</div>
+  <div class="date" id="dateText">Loading date...</div>
+  <div class="daynum" id="dayNumber">--</div>
+  <div class="daylabel" id="dayLabel">DAY -- / 100</div>
+  <div class="countdown">
+    <div class="timebox"><b id="hours">--</b><span data-t="hours">HOURS</span></div>
+    <div class="timebox"><b id="minutes">--</b><span data-t="minutes">MINUTES</span></div>
+    <div class="timebox"><b id="seconds">--</b><span data-t="seconds">SECONDS</span></div>
+    <div class="timebox"><b id="leftDays">--</b><span data-t="days">DAYS</span></div>
+  </div>
+  <p class="note" id="dayMessage">Your challenge status will appear here.</p>
+</section>
 
-  <section class="glass">
-    <h2 class="section-title" data-i18n="yourProgress">Your Progress</h2>
-    <div class="stats">
-      <div class="stat"><b id="completedCount">0</b><span data-i18n="completed">Completed</span></div>
-      <div class="stat"><b id="remainingCount">100</b><span data-i18n="remaining">Remaining</span></div>
-      <div class="stat"><b id="percentCount">0%</b><span data-i18n="progress">Progress</span></div>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-caption"><span data-i18n="overall">Overall completion</span><span id="progressText">0 / 100</span></div>
-  </section>
+<section class="card">
+  <h2 data-t="progressTitle">Your Progress</h2>
+  <div class="stats">
+    <div class="stat"><b id="completed">0</b><span data-t="completed">Completed</span></div>
+    <div class="stat"><b id="remaining">100</b><span data-t="remaining">Remaining</span></div>
+    <div class="stat"><b id="percentage">0%</b><span data-t="progress">Progress</span></div>
+  </div>
+  <div class="bar"><div class="fill" id="progressFill"></div></div>
+  <div class="bartext"><span data-t="overall">Overall completion</span><span id="progressCount">0 / 100</span></div>
+</section>
 
-  <section class="glass">
-    <h2 class="section-title" data-i18n="dailyTracker">Daily Tracker</h2>
-    <p class="info" data-i18n="trackerInfo">Unlocked days can be marked complete. Future days stay locked.</p>
-    <div class="day-grid" id="dayGrid"></div>
-  </section>
+<section class="card">
+  <h2 data-t="tracker">Daily Tracker</h2>
+  <p class="note" data-t="trackerNote">Tap an unlocked day to mark it complete. Future days are locked.</p>
+  <div class="grid" id="dayGrid"></div>
+</section>
 
-  <section class="glass">
-    <h2 class="section-title" data-i18n="settings">Settings</h2>
-    <div class="row">
-      <button class="btn" id="languageSettings" data-i18n="changeLanguage">🌐 Change Language</button>
-      <button class="btn" id="themeSettings" data-i18n="changeTheme">☀️ Change Theme</button>
-    </div>
-    <div class="row" style="margin-top:9px">
-      <button class="btn" id="openUpdate" data-i18n="updateCentre">⟳ Update Centre</button>
-      <button class="btn danger" id="resetBtn" data-i18n="resetProgress">Reset Progress</button>
-    </div>
-    <p class="info" style="margin-bottom:0" data-i18n="resetInfo">Reset only clears completed-day marks. Your start date and app settings stay unchanged.</p>
-  </section>
-  <div class="footer">SHAKTI VERSEX • BUILD YOUR STRONGER SELF</div>
+<section class="card">
+  <h2 data-t="settings">Settings</h2>
+  <div class="row">
+    <button class="btn" id="languageSettings" data-t="changeLanguage">🌐 Change Language</button>
+    <button class="btn" id="themeSettings" data-t="changeTheme">☀️ Change Theme</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button class="btn" id="openUpdates" data-t="updateCentre">⟳ Update Centre</button>
+    <button class="btn danger" id="resetButton" data-t="reset">Reset Progress</button>
+  </div>
+  <p class="note" data-t="resetNote">Reset removes completed marks only. Your challenge start date stays the same.</p>
+</section>
+<footer>SHAKTI VERSEX • BUILD YOUR STRONGER SELF</footer>
 </div>
 
 <div class="modal" id="languageModal">
-  <div class="modal-card">
-    <h2 data-i18n="chooseLanguage">Choose your language</h2>
-    <p data-i18n="languageNote">You can change this later in Settings.</p>
-    <button class="choice" data-language="hi">🇮🇳 हिन्दी</button>
-    <button class="choice" data-language="en">🇬🇧 English</button>
-    <button class="choice" data-language="hinglish">🇮🇳 Hinglish</button>
-    <button class="btn" id="closeLanguage" data-i18n="close">Close</button>
+  <div class="dialog">
+    <h2 data-t="chooseLanguage">Choose your language</h2>
+    <p data-t="languageHelp">You can change this later in Settings.</p>
+    <button class="choice" data-lang="hi">🇮🇳 हिन्दी</button>
+    <button class="choice" data-lang="en">🇬🇧 English</button>
+    <button class="choice" data-lang="hinglish">🇮🇳 Hinglish</button>
+    <button class="btn" id="closeLanguage" data-t="close">Close</button>
   </div>
 </div>
 
 <div class="modal" id="updateModal">
-  <div class="modal-card">
-    <h2 id="updateTitle">App Update</h2>
+  <div class="dialog">
+    <h2 data-t="updateTitle">App Update</h2>
     <p id="updateMessage">Checking for updates...</p>
     <div class="row">
-      <button class="btn primary" id="updateNow">Update Now</button>
-      <button class="btn" id="updateLater">Later</button>
+      <button class="btn primary" id="updateNow" data-t="updateNow">Update Now</button>
+      <button class="btn" id="updateLater" data-t="later">Later</button>
     </div>
-    <p class="info" id="updateStatus"></p>
+    <p class="note" id="updateStatus"></p>
   </div>
 </div>
 
 <div class="modal" id="confirmModal">
-  <div class="modal-card">
-    <h2 id="confirmTitle">Confirm</h2>
+  <div class="dialog">
+    <h2 data-t="confirm">Confirm</h2>
     <p id="confirmMessage"></p>
     <div class="row">
-      <button class="btn danger" id="confirmYes">Confirm</button>
-      <button class="btn" id="confirmNo">Cancel</button>
+      <button class="btn danger" id="confirmYes" data-t="yes">Yes</button>
+      <button class="btn" id="confirmNo" data-t="cancel">Cancel</button>
     </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
+(function(){
 "use strict";
 
-/* APP SETTINGS — keep these values for your existing progress */
-const APP_VERSION = "1.2.0";
+/* Keep these values unchanged to preserve the old challenge and progress */
+const APP_VERSION = "1.3.0";
 const START_DATE = new Date(2026, 11, 5, 0, 0, 0, 0);
 const TOTAL_DAYS = 100;
-const STORAGE_KEY = "hundredDaysChallenge_v1";
+const DATA_KEY = "hundredDaysChallenge_v1";
 const THEME_KEY = "shaktiVerseX_theme";
-const LANGUAGE_KEY = "shaktiVerseX_language";
+const LANG_KEY = "shaktiVerseX_language";
 
-const translations = {
-  en:{
-    yourJourney:"YOUR JOURNEY STARTS HERE",oneDay:"One day at a time. Stay consistent.",
-    day:"DAY",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",
-    yourProgress:"Your Progress",completed:"Completed",remaining:"Remaining",progress:"Progress",
-    overall:"Overall completion",dailyTracker:"Daily Tracker",
-    trackerInfo:"Unlocked days can be marked complete. Future days stay locked.",
-    settings:"Settings",changeLanguage:"🌐 Change Language",changeTheme:"☀️ Change Theme",
-    updateCentre:"⟳ Update Centre",resetProgress:"Reset Progress",
-    resetInfo:"Reset only clears completed-day marks. Your start date and app settings stay unchanged.",
-    chooseLanguage:"Choose your language",languageNote:"You can change this later in Settings.",
-    close:"Close",locked:"Locked",done:"Done",markDone:"Tap to mark complete",
-    undo:"Tap to undo",notStarted:"Challenge starts on",finished:"Challenge completed!",
-    dayStarted:"Today is",nextDay:"Next day starts in",
-    resetAsk:"Are you sure you want to reset all completed days? This cannot be undone.",
-    resetDone:"Progress reset.",marked:"Day marked complete!",unmarked:"Completion removed.",
-    noUpdate:"Your app is up to date.",updateAvailable:"A new version is available.",
-    updateWait:"Preparing update. Please wait...",updateReady:"Update is ready. Press Update Now.",
-    updateError:"Update could not be prepared. Check your internet and try again.",
-    updating:"Installing update...",checking:"Checking for updates...",
-    offline:"You are offline. Some update checks need internet.",
-    today:"Today",future:"Future day",past:"Unlocked"
-  },
-  hi:{
-    yourJourney:"आपकी यात्रा यहाँ से शुरू होती है",oneDay:"हर दिन एक कदम। लगातार आगे बढ़ें।",
-    day:"दिन",days:"दिन",hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",
-    yourProgress:"आपकी प्रगति",completed:"पूरे हुए",remaining:"बाकी",progress:"प्रगति",
-    overall:"कुल प्रगति",dailyTracker:"रोज़ का ट्रैकर",
-    trackerInfo:"खुले हुए दिनों को पूरा मार्क करें। आने वाले दिन लॉक रहेंगे।",
-    settings:"सेटिंग्स",changeLanguage:"🌐 भाषा बदलें",changeTheme:"☀️ थीम बदलें",
-    updateCentre:"⟳ अपडेट सेंटर",resetProgress:"प्रगति रीसेट करें",
-    resetInfo:"रीसेट करने से केवल पूरे किए दिनों के निशान हटेंगे। शुरुआत की तारीख और सेटिंग्स नहीं बदलेंगी।",
-    chooseLanguage:"अपनी भाषा चुनें",languageNote:"आप बाद में सेटिंग्स से भाषा बदल सकते हैं।",
-    close:"बंद करें",locked:"लॉक",done:"पूरा",markDone:"पूरा करने के लिए दबाएँ",
-    undo:"हटाने के लिए दबाएँ",notStarted:"चैलेंज शुरू होगा",finished:"चैलेंज पूरा हुआ!",
-    dayStarted:"आज है",nextDay:"अगला दिन शुरू होगा",
-    resetAsk:"क्या आप सभी पूरे किए दिनों को रीसेट करना चाहते हैं? यह वापस नहीं होगा।",
-    resetDone:"प्रगति रीसेट हो गई।",marked:"दिन पूरा मार्क हो गया!",unmarked:"पूरा होने का निशान हट गया।",
-    noUpdate:"आपका ऐप अपडेटेड है।",updateAvailable:"नया अपडेट उपलब्ध है।",
-    updateWait:"अपडेट तैयार हो रहा है। कृपया रुकें...",updateReady:"अपडेट तैयार है। Update Now दबाएँ।",
-    updateError:"अपडेट तैयार नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।",
-    updating:"अपडेट इंस्टॉल हो रहा है...",checking:"अपडेट चेक हो रहा है...",
-    offline:"आप ऑफलाइन हैं। अपडेट चेक के लिए इंटरनेट चाहिए।",
-    today:"आज",future:"आने वाला दिन",past:"खुला हुआ"
-  },
-  hinglish:{
-    yourJourney:"YOUR JOURNEY YAHAAN SE START HOTI HAI",oneDay:"Ek din ek step. Consistent raho.",
-    day:"DAY",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",
-    yourProgress:"Tumhari Progress",completed:"Completed",remaining:"Remaining",progress:"Progress",
-    overall:"Overall completion",dailyTracker:"Daily Tracker",
-    trackerInfo:"Unlocked days ko complete mark karo. Future days locked rahenge.",
-    settings:"Settings",changeLanguage:"🌐 Language Change",changeTheme:"☀️ Theme Change",
-    updateCentre:"⟳ Update Centre",resetProgress:"Reset Progress",
-    resetInfo:"Reset karne se sirf completed days ke marks hatenge. Start date aur settings safe rahengi.",
-    chooseLanguage:"Apni language choose karo",languageNote:"Baad mein Settings se change kar sakte ho.",
-    close:"Close",locked:"Locked",done:"Done",markDone:"Complete mark karne ke liye tap karo",
-    undo:"Undo karne ke liye tap karo",notStarted:"Challenge start hoga",finished:"Challenge complete!",
-    dayStarted:"Aaj hai",nextDay:"Next day start hone mein",
-    resetAsk:"Kya tum saare completed days reset karna chahte ho? Ye undo nahi hoga.",
-    resetDone:"Progress reset ho gayi.",marked:"Day complete mark ho gaya!",unmarked:"Completion undo ho gaya.",
-    noUpdate:"App already latest version par hai.",updateAvailable:"New update available hai.",
-    updateWait:"Update prepare ho raha hai. Wait karo...",updateReady:"Update ready hai. Update Now dabao.",
-    updateError:"Update prepare nahi hua. Internet check karke dobara try karo.",
-    updating:"Update install ho raha hai...",checking:"Update check ho raha hai...",
-    offline:"Tum offline ho. Update check ke liye internet chahiye.",
-    today:"Today",future:"Future day",past:"Unlocked"
-  }
+const words = {
+en:{
+journey:"YOUR JOURNEY STARTS HERE",tagline:"One day at a time. Stay consistent.",
+hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",days:"DAYS",
+progressTitle:"Your Progress",completed:"Completed",remaining:"Remaining",progress:"Progress",
+overall:"Overall completion",tracker:"Daily Tracker",
+trackerNote:"Tap an unlocked day to mark it complete. Future days are locked.",
+settings:"Settings",changeLanguage:"🌐 Change Language",changeTheme:"☀️ Change Theme",
+updateCentre:"⟳ Update Centre",reset:"Reset Progress",
+resetNote:"Reset removes completed marks only. Your challenge start date stays the same.",
+chooseLanguage:"Choose your language",languageHelp:"You can change this later in Settings.",
+close:"Close",updateTitle:"App Update",updateNow:"Update Now",later:"Later",
+confirm:"Confirm",yes:"Yes",cancel:"Cancel",today:"TODAY",done:"DONE",
+locked:"LOCKED",unlocked:"OPEN",day:"DAY",starts:"Challenge starts on",
+finished:"Challenge completed!",next:"Next day begins in",
+resetAsk:"Reset all completed days? This cannot be undone.",
+resetDone:"Progress reset.",marked:"Day completed!",unmarked:"Completion removed.",
+available:"A new update is available.",latest:"Your app is up to date.",
+checking:"Checking for updates...",offline:"Internet is unavailable for update checking.",
+installing:"Preparing your update...",ready:"Update ready. Press Update Now.",
+updateError:"Update could not be prepared. Check your connection and try again.",
+updateFailed:"No new app version was installed. Try again after the website is updated."
+},
+hi:{
+journey:"आपकी यात्रा यहाँ से शुरू होती है",tagline:"हर दिन एक कदम। लगातार आगे बढ़ें।",
+hours:"घंटे",minutes:"मिनट",seconds:"सेकंड",days:"दिन",
+progressTitle:"आपकी प्रगति",completed:"पूरे हुए",remaining:"बाकी",progress:"प्रगति",
+overall:"कुल प्रगति",tracker:"रोज़ का ट्रैकर",
+trackerNote:"खुले दिन पर दबाकर पूरा मार्क करें। भविष्य के दिन लॉक हैं।",
+settings:"सेटिंग्स",changeLanguage:"🌐 भाषा बदलें",changeTheme:"☀️ थीम बदलें",
+updateCentre:"⟳ अपडेट सेंटर",reset:"प्रगति रीसेट",
+resetNote:"रीसेट से सिर्फ पूरे दिनों के निशान हटेंगे। शुरुआत की तारीख नहीं बदलेगी।",
+chooseLanguage:"अपनी भाषा चुनें",languageHelp:"बाद में सेटिंग्स से बदल सकते हैं।",
+close:"बंद करें",updateTitle:"ऐप अपडेट",updateNow:"अभी अपडेट करें",later:"बाद में",
+confirm:"पुष्टि करें",yes:"हाँ",cancel:"रद्द करें",today:"आज",done:"पूरा",
+locked:"लॉक",unlocked:"खुला",day:"दिन",starts:"चैलेंज शुरू होगा",
+finished:"चैलेंज पूरा हुआ!",next:"अगला दिन शुरू होने में",
+resetAsk:"क्या सभी पूरे किए दिन रीसेट करने हैं? यह वापस नहीं होगा।",
+resetDone:"प्रगति रीसेट हो गई।",marked:"दिन पूरा मार्क हो गया!",unmarked:"निशान हटा दिया गया।",
+available:"नया अपडेट उपलब्ध है।",latest:"ऐप अपडेटेड है।",
+checking:"अपडेट चेक हो रहा है...",offline:"अपडेट चेक करने के लिए इंटरनेट चाहिए।",
+installing:"अपडेट तैयार हो रहा है...",ready:"अपडेट तैयार है। अभी अपडेट करें दबाएँ।",
+updateError:"अपडेट तैयार नहीं हुआ। इंटरनेट जाँचकर दोबारा कोशिश करें।",
+updateFailed:"नया ऐप अपडेट इंस्टॉल नहीं हुआ। वेबसाइट अपडेट होने पर फिर कोशिश करें।"
+},
+hinglish:{
+journey:"YOUR JOURNEY YAHAAN SE START HOTI HAI",tagline:"Ek din ek step. Consistent raho.",
+hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",days:"DAYS",
+progressTitle:"Tumhari Progress",completed:"Completed",remaining:"Remaining",progress:"Progress",
+overall:"Overall completion",tracker:"Daily Tracker",
+trackerNote:"Unlocked day par tap karke complete mark karo. Future days locked hain.",
+settings:"Settings",changeLanguage:"🌐 Language Change",changeTheme:"☀️ Theme Change",
+updateCentre:"⟳ Update Centre",reset:"Reset Progress",
+resetNote:"Reset se sirf completed marks hatenge. Start date same rahegi.",
+chooseLanguage:"Apni language choose karo",languageHelp:"Baad mein Settings se change kar sakte ho.",
+close:"Close",updateTitle:"App Update",updateNow:"Update Now",later:"Later",
+confirm:"Confirm",yes:"Yes",cancel:"Cancel",today:"TODAY",done:"DONE",
+locked:"LOCKED",unlocked:"OPEN",day:"DAY",starts:"Challenge start hoga",
+finished:"Challenge complete!",next:"Next day start hone mein",
+resetAsk:"Saare completed days reset karne hain? Ye undo nahi hoga.",
+resetDone:"Progress reset ho gayi.",marked:"Day complete mark ho gaya!",unmarked:"Mark remove ho gaya.",
+available:"New update available hai.",latest:"App latest version par hai.",
+checking:"Update check ho raha hai...",offline:"Update check ke liye internet chahiye.",
+installing:"Update prepare ho raha hai...",ready:"Update ready hai. Update Now dabao.",
+updateError:"Update prepare nahi hua. Internet check karke retry karo.",
+updateFailed:"Naya update install nahi hua. Website update hone par retry karo."
+}
 };
 
-let language = localStorage.getItem(LANGUAGE_KEY) || "en";
-let completed = loadCompleted();
-let registration = null;
-let updateAvailable = false;
-let updateInProgress = false;
-let confirmAction = null;
+const $ = id => document.getElementById(id);
+let lang = safeGet(LANG_KEY) || "en";
+let completed = readProgress();
+let swRegistration = null;
+let updateWaiting = false;
+let pendingConfirm = null;
 
-function loadCompleted(){
+function safeGet(key){
+  try{return localStorage.getItem(key)}catch(e){return null}
+}
+function safeSet(key,value){
+  try{localStorage.setItem(key,value)}catch(e){toast("Storage unavailable on this browser.")}
+}
+function readProgress(){
   try{
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let arr = Array.isArray(raw) ? raw : (Array.isArray(raw.completed) ? raw.completed : []);
-    return [...new Set(arr.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL_DAYS))];
-  }catch(e){ return []; }
+    const raw = JSON.parse(localStorage.getItem(DATA_KEY) || "[]");
+    const list = Array.isArray(raw) ? raw :
+      (raw && Array.isArray(raw.completed) ? raw.completed : []);
+    return [...new Set(list.map(Number).filter(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL_DAYS))];
+  }catch(e){return []}
 }
-function saveCompleted(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+function saveProgress(){
+  safeSet(DATA_KEY,JSON.stringify(completed));
 }
-function t(key){return (translations[language]||translations.en)[key] || translations.en[key] || key;}
-function formatDate(date){
-  const locale = language==="hi" ? "hi-IN" : "en-IN";
-  return new Intl.DateTimeFormat(locale,{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(date);
-}
-function startOfToday(){
-  const d = new Date();
-  return new Date(d.getFullYear(),d.getMonth(),d.getDate());
-}
-function dayNumberFor(date){
-  const today = new Date(date.getFullYear(),date.getMonth(),date.getDate());
-  const start = new Date(START_DATE.getFullYear(),START_DATE.getMonth(),START_DATE.getDate());
-  return Math.floor((today-start)/86400000)+1;
+function tr(key){
+  return (words[lang] && words[lang][key]) || words.en[key] || key;
 }
 function showToast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;el.classList.add("show");
+  $("toast").textContent=message;
+  $("toast").classList.add("show");
   clearTimeout(showToast.timer);
-  showToast.timer=setTimeout(()=>el.classList.remove("show"),2600);
+  showToast.timer=setTimeout(()=>$("toast").classList.remove("show"),2500);
 }
-function applyLanguage(){
-  document.documentElement.lang=language==="hi"?"hi":"en";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(translations[language][key]) el.textContent=t(key);
-  });
+function dateOnly(date){
+  return new Date(date.getFullYear(),date.getMonth(),date.getDate());
+}
+function dayNumber(date){
+  const a=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+  const b=Date.UTC(START_DATE.getFullYear(),START_DATE.getMonth(),START_DATE.getDate());
+  return Math.floor((a-b)/86400000)+1;
+}
+function formatDate(date){
+  const locale=lang==="hi"?"hi-IN":"en-IN";
+  return new Intl.DateTimeFormat(locale,{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  }).format(date);
+}
+function render(){
+  const now=new Date();
+  const today=dateOnly(now);
+  const current=dayNumber(today);
+  const unlocked=Math.max(0,Math.min(TOTAL_DAYS,current));
+  const display=Math.max(0,Math.min(TOTAL_DAYS,current));
+
+  $("liveClock").textContent=new Intl.DateTimeFormat(
+    lang==="hi"?"hi-IN":"en-IN",
+    {hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}
+  ).format(now);
+
+  $("dateText").textContent=formatDate(now);
+  $("dayNumber").textContent=display;
+  $("dayLabel").textContent=tr("day")+" "+display+" / "+TOTAL_DAYS;
+
+  if(current<1){
+    $("dayMessage").textContent=tr("starts")+" "+formatDate(START_DATE);
+  }else if(current>TOTAL_DAYS){
+    $("dayMessage").textContent=tr("finished");
+  }else{
+    $("dayMessage").textContent=tr("next");
+  }
+
+  const count=completed.length;
+  const percent=Math.round(count/TOTAL_DAYS*100);
+  $("completed").textContent=count;
+  $("remaining").textContent=TOTAL_DAYS-count;
+  $("percentage").textContent=percent+"%";
+  $("progressFill").style.width=percent+"%";
+  $("progressCount").textContent=count+" / "+TOTAL_DAYS;
+
+  const grid=$("dayGrid");
+  const fragment=document.createDocumentFragment();
+
+  for(let n=1;n<=TOTAL_DAYS;n++){
+    const locked=n>unlocked;
+    const done=completed.includes(n);
+    const todayDay=n===current;
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="day"+(done?" done":"")+(todayDay?" today":"")+(locked?" locked":"");
+    button.disabled=locked;
+
+    const number=document.createElement("b");
+    number.textContent=n;
+    const status=document.createElement("small");
+    status.textContent=locked?"🔒":done?"✓ "+tr("done"):todayDay?tr("today"):tr("unlocked");
+    button.append(number,status);
+
+    if(!locked)button.addEventListener("click",()=>toggleDay(n));
+    fragment.appendChild(button);
+  }
+  grid.replaceChildren(fragment);
+}
+function updateCountdown(){
+  const now=new Date();
+  const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,0);
+  let remaining=Math.max(0,next.getTime()-now.getTime());
+
+  const hours=Math.floor(remaining/3600000);
+  remaining%=3600000;
+  const minutes=Math.floor(remaining/60000);
+  remaining%=60000;
+  const seconds=Math.floor(remaining/1000);
+
+  $("hours").textContent=String(hours).padStart(2,"0");
+  $("minutes").textContent=String(minutes).padStart(2,"0");
+  $("seconds").textContent=String(seconds).padStart(2,"0");
+  $("leftDays").textContent="0";
+}
+function toggleDay(day){
+  if(day>Math.min(TOTAL_DAYS,dayNumber(dateOnly(new Date())))){
+    showToast(tr("locked"));return;
+  }
+  if(completed.includes(day)){
+    completed=completed.filter(n=>n!==day);
+    showToast(tr("unmarked"));
+  }else{
+    completed.push(day);
+    completed.sort((a,b)=>a-b);
+    showToast(tr("marked"));
+  }
+  saveProgress();
   render();
 }
-function setLanguage(value){
-  if(!translations[value]) return;
-  language=value;localStorage.setItem(LANGUAGE_KEY,value);
-  document.getElementById("languageModal").classList.remove("show");
+function applyLanguage(){
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    const key=el.getAttribute("data-t");
+    el.textContent=tr(key);
+  });
+  render();
+  updateCountdown();
+}
+function chooseLanguage(value){
+  if(!words[value])return;
+  lang=value;
+  safeSet(LANG_KEY,value);
+  $("languageModal").classList.remove("show");
   applyLanguage();
 }
 function toggleTheme(){
-  const isLight=document.body.classList.toggle("light");
-  localStorage.setItem(THEME_KEY,isLight?"light":"dark");
-  document.getElementById("themeBtn").textContent=isLight?"🌙":"☀️";
+  const light=document.body.classList.toggle("light");
+  safeSet(THEME_KEY,light?"light":"dark");
+  $("themeButton").textContent=light?"🌙":"☀️";
 }
-function render(){
-  const now=startOfToday();
-  const current=dayNumberFor(now);
-  const displayDay=Math.max(0,Math.min(TOTAL_DAYS,current));
-  const unlocked=Math.max(0,Math.min(TOTAL_DAYS,current));
-  const done=completed.length;
-  const percent=Math.round(done/TOTAL_DAYS*100);
+function openModal(id){$(id).classList.add("show")}
+function closeModal(id){$(id).classList.remove("show")}
 
-  document.getElementById("dayNumber").textContent=displayDay;
-  document.getElementById("dayLabel").textContent=`${t("day")} ${displayDay} / ${TOTAL_DAYS}`;
-  document.getElementById("todayDate").textContent=formatDate(new Date());
-  document.getElementById("completedCount").textContent=done;
-  document.getElementById("remainingCount").textContent=TOTAL_DAYS-done;
-  document.getElementById("percentCount").textContent=percent+"%";
-  document.getElementById("progressFill").style.width=percent+"%";
-  document.getElementById("progressText").textContent=`${done} / ${TOTAL_DAYS}`;
-
-  const grid=document.getElementById("dayGrid");
-  grid.innerHTML="";
-  for(let day=1;day<=TOTAL_DAYS;day++){
-    const isLocked=day>unlocked;
-    const isDone=completed.includes(day);
-    const isToday=day===displayDay;
-    const btn=document.createElement("button");
-    btn.className="day"+(isDone?" done":"")+(isToday?" today":"")+(isLocked?" locked":"");
-    btn.disabled=isLocked;
-    btn.type="button";
-    const number=document.createElement("b");number.textContent=day;
-    const label=document.createElement("small");
-    label.textContent=isLocked?"🔒":isDone?"✓ "+t("done"):isToday?t("today"):t("past");
-    btn.append(number,label);
-    btn.setAttribute("aria-label",`Day ${day}: ${isLocked?t("locked"):isDone?t("undo"):t("markDone")}`);
-    btn.addEventListener("click",()=>toggleDay(day));
-    grid.appendChild(btn);
-  }
-
-  const info=document.getElementById("countdownText");
-  if(current<1) info.textContent=`${t("notStarted")} ${formatDate(START_DATE)}.`;
-  else if(current>TOTAL_DAYS) in
+function askConfirm(message,action){
+  $("confirmMessage").textContent=message;
+  pendingConfirm=action;
+  openModal("confirmModal");
